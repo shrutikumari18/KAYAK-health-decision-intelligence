@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block title %}Doctors{% endblock %}
+{% block content %}
+<section class="page-header">
+    <div>
+        <p class="eyebrow">Medical Team</p>
+        <h1>Doctor Management</h1>
+    </div>
+</section>
+
+<div class="card form-card">
+    <h3>Add Doctor</h3>
+    <form method="POST">
+        <div class="form-grid">
+            <input type="text" name="name" placeholder="Doctor name" required>
+            <input type="text" name="specialty" placeholder="Specialty" required>
+            <input type="text" name="department" placeholder="Department" required>
+            <input type="text" name="phone" placeholder="Phone">
+            <select name="status">
+                <option value="Available">Available</option>
+                <option value="On Duty">On Duty</option>
+                <option value="Off Duty">Off Duty</option>
+            </select>
+        </div>
+        <button type="submit">Save Doctor</button>
+    </form>
+</div>
+
+<div class="panel">
+    <h3>Doctor Directory</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Specialty</th>
+                <th>Department</th>
+                <th>Phone</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for doctor in doctors %}
+            <tr>
+                <td>{{ doctor.id }}</td>
+                <td>{{ doctor.name }}</td>
+                <td>{{ doctor.specialty }}</td>
+                <td>{{ doctor.department }}</td>
+                <td>{{ doctor.phone }}</td>
+                <td>{{ doctor.status }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title %}ML Risk Prediction{% endblock %}
+{% block content %}
+<section class="page-header">
+    <div>
+        <p class="eyebrow">AI Assistant</p>
+        <h1>Clinical Risk Prediction</h1>
+    </div>
+</section>
+
+<div class="card form-card">
+    <h3>Predict Patient Risk</h3>
+    <form method="POST">
+        <div class="form-grid">
+            <input type="number" name="age" placeholder="Age" required>
+            <input type="number" name="blood_pressure" placeholder="Blood Pressure" required>
+            <input type="number" name="heart_rate" placeholder="Heart Rate" required>
+            <input type="number" name="oxygen_level" placeholder="Oxygen Level" required>
+            <input type="number" name="glucose" placeholder="Glucose" required>
+            <input type="number" step="0.1" name="temperature" placeholder="Temperature" required>
+            <input type="number" step="0.1" name="bmi" placeholder="BMI" required>
+            <input type="number" name="severity" placeholder="Severity (1-10)" required>
+        </div>
+        <button type="submit">Run Prediction</button>
+    </form>
+</div>
+
+{% if prediction %}
+<div class="panel prediction-panel">
+    <h3>Prediction Result</h3>
+    <div class="prediction-badge {{ prediction.label.lower().replace(' ', '-') }}">
+        {{ prediction.label }}
+    </div>
+    <p><strong>Confidence:</strong> {{ prediction.confidence }}%</p>
+    <ul>
+        {% for label in prediction.labels %}
+        <li>{{ label }}: {{ prediction.probabilities[loop.index0] }}%</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endif %}
+{% endblock %}

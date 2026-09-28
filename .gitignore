@@ -22,3 +22,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Python runtime files
+__pycache__/
+*.py[cod]
+backend/hospital.db
+backend/models/risk_model.pkl

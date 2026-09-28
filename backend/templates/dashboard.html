@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<section class="page-header">
+    <div>
+        <p class="eyebrow">Overview</p>
+        <h1>Hospital Dashboard</h1>
+    </div>
+    <div class="user-pill">Logged in as: {{ user.username }} ({{ user.role }})</div>
+</section>
+
+<div class="stats-grid">
+    <div class="stat-card accent-blue">
+        <span>Total Patients</span>
+        <strong>{{ stats.patients }}</strong>
+    </div>
+    <div class="stat-card accent-green">
+        <span>Doctors</span>
+        <strong>{{ stats.doctors }}</strong>
+    </div>
+    <div class="stat-card accent-orange">
+        <span>Appointments</span>
+        <strong>{{ stats.appointments }}</strong>
+    </div>
+    <div class="stat-card accent-red">
+        <span>Revenue</span>
+        <strong>PKR {{ '%.2f' % stats.revenue }}</strong>
+    </div>
+</div>
+
+<div class="panel-grid">
+    <div class="panel">
+        <h3>Recent Patients</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Disease</th>
+                    <th>Room</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for patient in recent_patients %}
+                <tr>
+                    <td>{{ patient.name }}</td>
+                    <td>{{ patient.disease }}</td>
+                    <td>{{ patient.room }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="panel">
+        <h3>Upcoming Appointments</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Patient</th>
+                    <th>Doctor</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in recent_appointments %}
+                <tr>
+                    <td>{{ item.patient_name }}</td>
+                    <td>{{ item.doctor_name }}</td>
+                    <td>{{ item.appointment_date }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

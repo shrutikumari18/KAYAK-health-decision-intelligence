@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block title %}Patients{% endblock %}
+{% block content %}
+<section class="page-header">
+    <div>
+        <p class="eyebrow">Records</p>
+        <h1>Patient Management</h1>
+    </div>
+</section>
+
+<div class="card form-card">
+    <h3>Add Patient</h3>
+    <form method="POST">
+        <div class="form-grid">
+            <input type="text" name="name" placeholder="Patient name" required>
+            <input type="number" name="age" placeholder="Age" required>
+            <select name="gender">
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+            </select>
+            <input type="text" name="phone" placeholder="Phone">
+            <input type="text" name="disease" placeholder="Disease">
+            <input type="text" name="room" placeholder="Room number">
+            <input type="date" name="admitted_on" placeholder="Admission date">
+        </div>
+        <button type="submit">Save Patient</button>
+    </form>
+</div>
+
+<div class="panel">
+    <h3>Patient List</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Gender</th>
+                <th>Disease</th>
+                <th>Room</th>
+                <th>Admitted</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for patient in patients %}
+            <tr>
+                <td>{{ patient.id }}</td>
+                <td>{{ patient.name }}</td>
+                <td>{{ patient.age }}</td>
+                <td>{{ patient.gender }}</td>
+                <td>{{ patient.disease }}</td>
+                <td>{{ patient.room }}</td>
+                <td>{{ patient.admitted_on }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
